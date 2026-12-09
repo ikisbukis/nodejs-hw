@@ -80,8 +80,8 @@ export const refreshUserSession = async (req, res) => {
     throw createHttpError(401, 'Session token expired');
   }
 
-
-
+  await Session.deleteOne({ _id: session._id });
+  
   const newSession = await createSession(session.userId);
   setSessionCookies(res, newSession);
 
